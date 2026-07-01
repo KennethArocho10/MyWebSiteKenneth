@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kenneth Arocho Méndez | Portfolio</title>
+    <style>
+        /* --- Importación de Fuentes Premium --- */
+        @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #060606;
+            color: #ffffff;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow-x: hidden;
+            padding: 0 5rem;
+        }
+
+        strong {
+            font-weight: 800;
+            color: #ffffff;
+        }
+
+        @media (max-width: 992px) {
+            body {
+                padding: 0 2rem;
+            }
+        }
+
+        /* --- Animación de Scroll Avanzada (Entrada y Salida) --- */
+        .reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: opacity 1.2s cubic-bezier(0.16, 1, 0.3, 1), 
+                        transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- Header / Navegación --- */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 3rem 0;
+            font-size: 0.9rem;
+        }
+
+        .brand .title {
+            font-weight: 700;
+            letter-spacing: -0.01em;
+            margin-bottom: 0.2rem;
+        }
+
+        .brand .subtitle {
+            color: #555555;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.8rem;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2.5rem;
+        }
+
+        nav ul li a {
+            color: #888888;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: #10b981;
+        }
+
+        /* --- Sección Hero --- */
+        .hero {
+            margin: 10rem 0;
+            display: flex;
+            justify-content: center;
+        }
+
+        .hero-container {
+            display: grid;
+            grid-template-columns: auto auto 1fr;
+            gap: 3.5rem;
+            align-items: center;
+            max-width: 1100px;
+            width: 100%;
+        }
+
+        .hero-left {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 3.5rem;
+            font-weight: 700;
+            letter-spacing: -0.04em;
+            line-height: 1.1;
+            white-space: nowrap;
+        }
+
+        .hero-left .bracket-tag {
+            color: #333333;
+        }
+
+        .hero-left .name-accent {
+            color: #10b981;
+        }
+
+        .hero-left .name-main {
+            color: #ffffff;
+        }
+
+        /* Llave divisoria gigante */
+        .hero-divider {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 7rem;
+            font-weight: 300;
+            color: #1f1f1f;
+            user-select: none;
+            line-height: 1;
+        }
+
+        .hero-right h1 {
+            font-size: 2.2rem;
+            font-weight: 400;
+            line-height: 1.5;
+            letter-spacing: -0.02em;
+            color: #999999;
+        }
+
+        @media (max-width: 992px) {
+            .hero-container {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+            .hero-divider {
+                display: none;
+            }
+            .hero-left {
+                font-size: 2.8rem;
+            }
+            .hero-right h1 {
+                font-size: 1.6rem;
+            }
+        }
+
+        /* --- Sección de Proyectos Destacados --- */
+        .section-header {
+            margin-bottom: 4rem;
+            border-bottom: 1px solid #1a1a1a;
+            padding-bottom: 1.5rem;
+        }
+
+        .section-title {
+            font-size: 2.8rem;
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .section-title span {
+            color: #10b981;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1.5rem;
+            font-weight: 400;
+        }
+
+        .project-item {
+            padding-top: 1rem;
+            margin-bottom: 7rem;
+        }
+
+        .project-grid {
+            display: grid;
+            grid-template-columns: 2.5fr 1.5fr;
+            gap: 3rem;
+            align-items: flex-start;
+            margin-bottom: 2rem;
+        }
+
+        @media (max-width: 768px) {
+            .project-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+        }
+
+        .project-info h3 {
+            font-size: 2rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            margin-bottom: 0.8rem;
+        }
+
+        .project-info p {
+            color: #999999;
+            line-height: 1.6;
+            font-size: 1.05rem;
+        }
+        
+        .project-info p .status-tag {
+            display: inline-block;
+            background-color: rgba(239, 68, 68, 0.1);
+            color: #ef4444;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem;
+            padding: 0.25rem 0.65rem;
+            border-radius: 6px;
+            margin-left: 0.8rem;
+            font-weight: 700;
+            border: 1px solid rgba(239, 68, 68, 0.2);
+            vertical-align: middle;
+        }
+
+        /* Contenedor de Tecnologías (Tags de colores estilo editor) */
+        .project-tech {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            justify-content: flex-end;
+        }
+
+        @media (max-width: 768px) {
+            .project-tech {
+                justify-content: flex-start;
+            }
+        }
+
+        .tech-badge {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 0.35rem 0.75rem;
+            border-radius: 6px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        /* Paleta de Colores por Lenguaje */
+        .tech-java { background-color: rgba(227, 111, 30, 0.12); color: #e36f1e; }
+        .tech-springboot { background-color: rgba(109, 179, 99, 0.15); color: #6db33f; }
+        .tech-mysql { background-color: rgba(0, 117, 143, 0.15); color: #33b3d1; }
+        .tech-python { background-color: rgba(55, 118, 171, 0.15); color: #5aa9e6; }
+        .tech-cpp { background-color: rgba(0, 89, 156, 0.15); color: #4db2ff; }
+        .tech-gui { background-color: rgba(100, 116, 139, 0.15); color: #94a3b8; }
+        .tech-flutter { background-color: rgba(2, 86, 155, 0.15); color: #4fc3f7; }
+        .tech-dart { background-color: rgba(0, 180, 161, 0.15); color: #00e5ff; }
+        .tech-vscode { background-color: rgba(0, 122, 204, 0.15); color: #007acc; }
+        .tech-html { background-color: rgba(227, 76, 38, 0.12); color: #ff6b4a; }
+        .tech-css { background-color: rgba(21, 114, 182, 0.15); color: #3ca4ff; }
+        .tech-js { background-color: rgba(247, 223, 30, 0.12); color: #fbe64d; }
+
+        /* Contenedor y Enlace de Imagen */
+        .project-image-link {
+            display: block;
+            width: 100%;
+            text-decoration: none;
+            outline: none;
+        }
+
+        .project-image-wrapper {
+            width: 100%;
+            background-color: #0f0f0f;
+            border-radius: 12px;
+            overflow: hidden;
+            aspect-ratio: 16 / 9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border: 1px solid #161616;
+            cursor: pointer;
+            transition: border-color 0.4s, box-shadow 0.4s;
+        }
+
+        .project-image-link:hover .project-image-wrapper {
+            border-color: #262626;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .project-image-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.75;
+            transition: opacity 0.4s, transform 0.5s ease;
+        }
+
+        .project-image-link:hover img {
+            opacity: 1;
+            transform: scale(1.015);
+        }
+
+        /* --- Footer --- */
+        footer {
+            border-top: 1px solid #141414;
+            padding: 5rem 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.9rem;
+            color: #444444;
+        }
+
+        .footer-links a {
+            color: #888888;
+            text-decoration: none;
+            margin-left: 2rem;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: #10b981;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="brand">
+            <p class="title">Kenneth Arocho Méndez</p>
+            <p class="subtitle">_systems.design</p>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="https://github.com/KennethArocho10" target="_blank">GitHub</a></li>
+                <li><a href="https://www.linkedin.com/in/kenneth-arocho-98915b354/?skipRedirect=true" target="_blank">LinkedIn</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero reveal">
+        <div class="hero-container">
+            <div class="hero-left">
+                <span class="bracket-tag">&lt;</span><span class="name-accent">Kenneth</span><br><span class="name-main">Arocho</span><span class="bracket-tag"> /&gt;</span>
+            </div>
+            <div class="hero-divider">{</div>
+            <div class="hero-right">
+                <h1>
+                    A developer with a <strong>strong foundation in system design</strong> and a passion for <strong>building efficient solutions</strong>. Take a look at my projects below.
+                </h1>
+            </div>
+        </div>
+    </section>
+
+    <main id="projects">
+        <div class="section-header reveal">
+            <h2 class="section-title"><span>//</span> Featured Projects</h2>
+        </div>
+
+        <div class="project-item reveal">
+            <div class="project-grid">
+                <div class="project-info">
+                    <h3>Movie Rental System</h3>
+                    <p>A complete <strong>movie rental management app</strong>. Handles inventory, customer records, rental transactions, and returns with a robust <strong>MySQL backend</strong>.</p>
+                </div>
+                <div class="project-tech">
+                    <span class="tech-badge tech-java">Java</span>
+                    <span class="tech-badge tech-springboot">Spring Boot</span>
+                    <span class="tech-badge tech-mysql">MySQL</span>
+                </div>
+            </div>
+            <a href="https://github.com/KennethArocho10/Movie_Rental_Platform" target="_blank" class="project-image-link">
+                <div class="project-image-wrapper">
+                    <img src="imagen1.png" alt="Movie Rental System Snapshot">
+                </div>
+            </a>
+        </div>
+
+        <div class="project-item reveal">
+            <div class="project-grid">
+                <div class="project-info">
+                    <h3>Code Analyzer Pro</h3>
+                    <p>An <strong>intelligent code analysis tool</strong> that scans directories to count files, lines of code, detect duplicates, and identify repeated patterns — all through an <strong>interactive GUI</strong>.</p>
+                </div>
+                <div class="project-tech">
+                    <span class="tech-badge tech-python">Python</span>
+                    <span class="tech-badge tech-cpp">C++</span>
+                    <span class="tech-badge tech-gui">GUI</span>
+                </div>
+            </div>
+            <a href="https://github.com/KennethArocho10/Code-Analyzer-Pro" target="_blank" class="project-image-link">
+                <div class="project-image-wrapper">
+                    <img src="imagen2.png" alt="Code Analyzer Pro Snapshot">
+                </div>
+            </a>
+        </div>
+
+        <div class="project-item reveal">
+            <div class="project-grid">
+                <div class="project-info">
+                    <h3>Youth Ministry Manager</h3>
+                    <p>Mobile app for church youth groups to manage events, track attendance, and export schedules to Excel. Includes member ranking, visitor mode, and attendance analytics.<span class="status-tag">In development</span></p>
+                </div>
+                <div class="project-tech">
+                    <span class="tech-badge tech-flutter">Flutter</span>
+                    <span class="tech-badge tech-dart">Dart</span>
+                    <span class="tech-badge tech-vscode">VS Code</span>
+                </div>
+            </div>
+            <a href="https://github.com/KennethArocho10/Youth_Ministry_Manager" target="_blank" class="project-image-link">
+                <div class="project-image-wrapper">
+                    <img src="imagen3.png" alt="Youth Ministry Manager Snapshot">
+                </div>
+            </a>
+        </div>
+
+        <div class="project-item reveal">
+            <div class="project-grid">
+                <div class="project-info">
+                    <h3>Church Landing Page</h3>
+                    <p>Clean, <strong>responsive informational page</strong> built for a local church community.</p>
+                </div>
+                <div class="project-tech">
+                    <span class="tech-badge tech-html">HTML</span>
+                    <span class="tech-badge tech-css">CSS</span>
+                </div>
+            </div>
+            <a href="https://github.com/KennethArocho10/WebSite_Church" target="_blank" class="project-image-link">
+                <div class="project-image-wrapper">
+                    <img src="imagen4.png" alt="Church Landing Page Snapshot">
+                </div>
+            </a>
+        </div>
+
+        <div class="project-item reveal">
+            <div class="project-grid">
+                <div class="project-info">
+                    <h3>Flappy Bird Clone</h3>
+                    <p>A modern, lightweight remake of the classic arcade game running smoothly directly inside the browser using <strong>native web technologies</strong>.</p>
+                </div>
+                <div class="project-tech">
+                    <span class="tech-badge tech-html">HTML</span>
+                    <span class="tech-badge tech-css">CSS</span>
+                    <span class="tech-badge tech-js">JavaScript</span>
+                </div>
+            </div>
+            <a href="https://github.com/KennethArocho10/FlappyClone" target="_blank" class="project-image-link">
+                <div class="project-image-wrapper">
+                    <img src="imagen5.png" alt="Flappy Bird Clone Snapshot">
+                </div>
+            </a>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Kenneth Arocho Méndez</p>
+        <div class="footer-links">
+            <a href="https://www.linkedin.com/in/kenneth-arocho-98915b354/?skipRedirect=true" target="_blank">LinkedIn</a>
+            <a href="https://github.com/KennethArocho10" target="_blank">GitHub</a>
+            <a href="mailto:KennethArocho10@gmail.com">Email</a>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const reveals = document.querySelectorAll('.reveal');
+
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.1
+            };
+
+            const revealOnScroll = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                    } else {
+                        entry.target.classList.remove('active');
+                    }
+                });
+            }, observerOptions);
+
+            reveals.forEach(element => {
+                revealOnScroll.observe(element);
+            });
+        });
+    </script>
+</body>
+</html>
